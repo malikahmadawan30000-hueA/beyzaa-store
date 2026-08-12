@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyzaa — Owner Desk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="glow-orb"></div>
+<div class="glow-orb two"></div>
+
+<!-- PIN gate -->
+<div class="login-shell" id="loginShell">
+  <div class="login-card">
+    <div class="mark">B</div>
+    <h2>Owner desk</h2>
+    <p>Enter your PIN to manage Beyzaa</p>
+    <input class="pin-input" id="pinInput" type="password" maxlength="4" placeholder="••••" inputmode="numeric">
+    <div class="login-error" id="loginError"></div>
+    <button class="checkout-btn" id="pinSubmit">Unlock</button>
+  </div>
+</div>
+
+<!-- Admin dashboard (hidden until unlocked) -->
+<div id="adminShellWrap" style="display:none;">
+  <header class="main">
+    <div class="logo">
+      <div class="mark">B</div>
+      <div>
+        <h1>Beyzaa</h1>
+        <span class="tag">owner desk</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="index.html" class="icon-btn">← Back to store</a>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <div class="admin-head">
+      <div>
+        <div class="hero-eyebrow">Back of house</div>
+        <h2 class="display" style="margin:0;">Dashboard</h2>
+      </div>
+    </div>
+
+    <div class="stat-cards" id="statCards"></div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="inventory">Inventory</button>
+      <button class="admin-tab" data-tab="orders">Orders</button>
+    </div>
+
+    <div id="adminInventoryTab">
+      <div class="add-product-form">
+        <h3 style="margin-top:0;font-size:15px;">Add a new item</h3>
+        <div class="grid-3">
+          <div class="form-row"><label>Name</label><input id="np-name" placeholder="e.g. Wool Beanie"></div>
+          <div class="form-row"><label>Category</label><select id="np-aisle"></select></div>
+          <div class="form-row"><label>Icon (emoji)</label><input id="np-icon" placeholder="🧢" maxlength="2"></div>
+        </div>
+        <div class="grid-3">
+          <div class="form-row"><label>Price (Rs.)</label><input id="np-price" type="number" min="0" placeholder="1500"></div>
+          <div class="form-row"><label>Stock</label><input id="np-stock" type="number" min="0" placeholder="20"></div>
+          <div class="form-row"><label>Tag (optional)</label><input id="np-tag" placeholder="New / Sale"></div>
+        </div>
+        <div class="form-row"><label>Description</label><textarea id="np-desc" placeholder="Short shelf description"></textarea></div>
+        <button class="icon-btn primary" id="addProductBtn">+ Add to shelf</button>
+      </div>
+
+      <table>
+        <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Stock</th><th>Tag</th><th></th></tr></thead>
+        <tbody id="inventoryBody"></tbody>
+      </table>
+    </div>
+
+    <div id="adminOrdersTab" style="display:none;">
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <footer>BEYZAA OWNER DESK · PRIVATE</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

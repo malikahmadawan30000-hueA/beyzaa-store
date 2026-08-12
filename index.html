@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyzaa — Curated goods, delivered.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="glow-orb"></div>
+<div class="glow-orb two"></div>
+
+<header class="main">
+  <div class="logo">
+    <div class="mark">B</div>
+    <div>
+      <h1>Beyzaa</h1>
+      <span class="tag">curated goods, delivered</span>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input id="searchInput" type="text" placeholder="Search Beyzaa…">
+  </div>
+  <div class="header-actions">
+    <a href="admin.html" class="icon-btn">Owner desk</a>
+    <button class="icon-btn primary" id="cartBtn">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">New drops every week</div>
+  <h2 class="display">Everything you need, <em>curated</em> for how you actually live.</h2>
+  <p>Home, kitchen, tech, outdoor, care and play — one clean shelf, no clutter. Beyzaa picks what's worth keeping.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="n mono" id="statProducts">—</div><div class="l">Items live</div></div>
+    <div class="hero-stat"><div class="n mono" id="statAisles">6</div><div class="l">Categories</div></div>
+    <div class="hero-stat"><div class="n mono">24h</div><div class="l">Dispatch</div></div>
+  </div>
+</section>
+
+<nav class="aisles" id="aisleNav"></nav>
+
+<section class="grid-wrap">
+  <div class="grid-heading">
+    <h3 id="gridHeading">All categories</h3>
+    <h3 id="gridCount" class="mono" style="color:var(--text-faint);"></h3>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<footer>BEYZAA · BUILT FOR YOU · POWERED BY SUPABASE + VERCEL</footer>
+
+<!-- Cart Drawer -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h3>Your bag</h3><button class="close-x" id="closeCartBtn">×</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><span class="mono" id="cartSubtotal">Rs. 0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Proceed to checkout</button>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div class="modal" id="productModal">
+  <div class="modal-head"><h3 id="pm-name" style="margin:0;font-size:19px;"></h3><button class="close-x" id="closeModalBtn">×</button></div>
+  <div class="modal-body" id="productModalBody"></div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-head"><h3 style="margin:0;font-size:19px;">Checkout</h3><button class="close-x" id="closeCheckoutBtn">×</button></div>
+  <div class="modal-body">
+    <div class="form-row"><label>Full name</label><input id="co-name" placeholder="Your name"></div>
+    <div class="form-row"><label>Phone</label><input id="co-phone" placeholder="03xx-xxxxxxx"></div>
+    <div class="form-row"><label>Delivery address</label><textarea id="co-address" placeholder="House, street, city"></textarea></div>
+    <div class="subtotal-row"><span>Total</span><span class="mono" id="co-total">Rs. 0</span></div>
+    <button class="checkout-btn" id="placeOrderBtn">Place order</button>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
+<div class="modal" id="receiptModal">
+  <div class="modal-head"><h3 style="margin:0;font-size:19px;">Order confirmed</h3><button class="close-x" id="closeReceiptBtn">×</button></div>
+  <div class="modal-body">
+    <div class="receipt">
+      <div class="stamp">ORDER<br>PLACED</div>
+      <h3 style="margin:0 0 6px;" id="rc-id"></h3>
+      <p style="color:var(--text-dim);font-size:13.5px;margin:0 0 14px;">Thanks — we're getting your order ready. Save this order number for reference.</p>
+      <p class="mono" id="rc-total" style="font-size:18px;font-weight:600;margin:0;color:var(--gold);"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+</body>
+</html>
